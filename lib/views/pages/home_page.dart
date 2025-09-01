@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:learning/data/constants.dart';
+import 'package:learning/views/pages/course_page.dart';
+import 'package:learning/views/widgets/container_widget.dart';
 import 'package:learning/views/widgets/hero_widgets.dart';
 
 class HomePage extends StatelessWidget {
@@ -7,31 +9,25 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    List<String> list = [
+      KValue.keyConcepts,
+      KValue.basicLayout,
+      KValue.cleanUI,
+      KValue.fixBugs,
+    ];
+    
     return Padding(
-      padding: EdgeInsets.all(20.0),
+      padding: EdgeInsets.symmetric(horizontal: 20.0),
       child: SingleChildScrollView(
         child: Column(
           children: [
-            HeroWidget(title: 'Flutter Map',),
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(vertical: 10.0),
-              child: Card(
-                child: Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Basic Layout',
-                        style: KTextStyle.titleTealText,
-                      ),
-                      Text('Description of this',style: KTextStyle.descriptionText,),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            HeroWidget(title: 'Flutter Map',nextPage: CoursePage(),),
+            ...List.generate(list.length, (index) {
+              return ContainerWidget(
+                title: list.elementAt(index),
+                description: 'This is my learning app',
+              );
+            }),
           ],
         ),
       ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:learning/views/pages/login_page.dart';
 import 'package:learning/views/pages/onboarding_page.dart';
-import 'package:learning/views/widget_tree.dart';
 import 'package:lottie/lottie.dart';
 
 class WelcomePage extends StatelessWidget {
